@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body.light {
+            background: white;
+            color: black;
+        }
+        body.dark {
+            background: black;
+            color: white;
+        }
+    </style>
+</head>
+    <body th:class="${theme}">
+    <h2 th:text="${theme}"></h2>
+    <form method="post" action="/change-theme" class="toggle-btn">
+        <input type="hidden" name="theme" th:value="${theme == 'dark'} ? 'light' : 'dark'"/>
+        <button type="submit">Toggle</button>
+    </form>
+</body>
+</html>
